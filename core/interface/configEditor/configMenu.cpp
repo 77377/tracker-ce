@@ -309,13 +309,11 @@ cMenuItem melUsbAudio(menuUsb,
 //==================================================================================================================================================================
 // Credits & Info
 
-const strItemTypeActionButton creditsSetup{ openCreditsAction, nullptr };
-
 cMenuItem melOpenCredits(menuCredits,
                          "About",
                          nullptr,
-                         menuTypeItemActionButton,
-                         &creditsSetup);
+                         menuItemTypeEmpty,
+                         nullptr);
 
 
 //==================================================================================================================================================================
@@ -402,6 +400,7 @@ void cConfigEditor::createConfigMenu()
 
 void cConfigEditor::hideConfigMenu()
 {
+    inlineInfoShown = 0;
 
     display.setControlHide(configLabel);
 
@@ -603,7 +602,7 @@ void cConfigEditor::refreshConfigMenu()
     assert(menuBase.getSelectedItem() < menuBase.getCount());
     changeLabelText(0, menuBase.getNames()[menuBase.getSelectedItem()]);
 
-    if (menuBase.getSelChild()->type == menuTypeGroup)
+    if (menuBase.getSelChild()->type == menuTypeGroup && activeSubmenu != &menuCredits)
     {
         assert(menuBase.getSelChild()->getSelectedItem() < menuBase.getSelChild()->getCount());
         changeLabelText(
@@ -619,9 +618,6 @@ void cConfigEditor::refreshConfigMenu()
     {
         if (activeSubmenu == &menuCredits)
         {
-            changeLabelText(3, "");
-            changeLabelText(6, "");
-            changeLabelText(7, "");
             showInlineInfoPanel();
             display.synchronizeRefresh();
             return;
