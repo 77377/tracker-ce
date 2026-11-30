@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "core/interface.h"
+#include "SdPaths.h"
 #include "ThemeManager.h"
 #include "configEditor/configEditor.h"
 #include "configEditor/configMenuActions.h"
@@ -286,6 +287,12 @@ void Interface::processStartScreen()
 #endif
             activateModule(&patternEditor, 0);
             unmuteAudioOutByKey();
+
+            if (!SdPaths::isSystemContentCurrent(fileSystem))
+            {
+                mtPopups.show(
+                  0, "SD /System/ content outdated", "Please update from Tracker CE", 5);
+            }
 
 #ifdef TRACKER_MINI
             platform->getBattery()->enableMonitoring();
