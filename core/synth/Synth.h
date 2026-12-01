@@ -49,6 +49,7 @@ class Synth
     ~Synth();
 
     void init(Platform* platform, std::function<tiny::optional<float>()> getTempo);
+    void rescanPlugins();
 
     ::Midi* getVirtualMidiPort();
 
@@ -145,6 +146,7 @@ class Synth
     std::vector<PluginTypeInfo> pluginTypes;
 
     void setPatch(int part, std::shared_ptr<polysynth::Patch> patch, std::string name);
+    void rebuildPluginTypes();
 
     friend class PolySynth;
 };
