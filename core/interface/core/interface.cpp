@@ -31,6 +31,7 @@
 #include "mtTest.h"
 
 #include "Platform.h"
+#include "Synth.h"
 #include "VoiceStreamManager.h"
 #include "config.h"
 #include "log.h"
@@ -343,6 +344,12 @@ void Interface::handleCardSlotAction(bool state)
 
     if (state)
     {
+#ifdef FEATURE_SYNTH
+        if (auto* synth = newFileManager.getSynth())
+        {
+            synth->rescanPlugins();
+        }
+#endif
         activateInterface();
     }
     else
@@ -448,6 +455,12 @@ void Interface::handleFileTransferMode(uint8_t state)
         if (fileSystem->remount())
         {
             voiceStreamManager.rebindAllInstrumentStreamFiles();
+#ifdef FEATURE_SYNTH
+            if (auto* synth = newFileManager.getSynth())
+            {
+                synth->rescanPlugins();
+            }
+#endif
         }
         voiceStreamManager.setSuspended(false);
         newFileManager.setWorkspaceSaveSuspended(false);
