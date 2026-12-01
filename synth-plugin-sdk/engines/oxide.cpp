@@ -1278,7 +1278,6 @@ class OxideSynthVoice : public sdk::CustomSynthVoice<OxideSynthVoice, OxideParam
             .defaultValue = 1.0f,
             .minValue = 0.0f,
             .maxValue = 2.0f,
-            .macroOperation = Patch::Metadata::Param::MacroOperation::kMult,
             .valueFormatter = createPercentFormatter(),
           },
           [](auto& voice, Patch::optional_paramvalue_t val) { voice.volumeMult = *val; });
