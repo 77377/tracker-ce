@@ -229,8 +229,7 @@ void Interface::doStartTasks()
                 firmwareVersionLabelFormatBeta,
                 PRODUCT_VER_1,
                 PRODUCT_VER_2,
-                PRODUCT_VER_3,
-                PRODUCT_BETA);
+                PRODUCT_VER_3);
     }
     else
     {
