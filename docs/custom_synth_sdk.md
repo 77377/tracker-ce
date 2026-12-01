@@ -16,7 +16,7 @@ The **Polyend Community Edition Synth Plugin SDK** ([`synth-plugin-sdk/`](../syn
 8. [Patch Metadata, Curves, Macros & UI Layout Reference](#8-patch-metadata-curves-macros--ui-layout-reference)
 9. [DSP Utilities & Value Formatters](#9-dsp-utilities--value-formatters)
 10. [Real-Time Audio, CPU & Memory Guidelines](#10-real-time-audio-cpu--memory-guidelines)
-11. [Reference Implementations (`chip.cpp` & `simple_sine.c`)](#11-reference-implementations-chipcpp--simple_sinec)
+11. [Reference Implementations (`chip.cpp`, `oxide.cpp` & `simple_sine.c`)](#11-reference-implementations-chipcpp-oxidecpp--simple_sinec)
 
 ---
 
@@ -403,12 +403,15 @@ The Tracker Patch Editor displays a **2x6 grid of tiles**: the **top 6 tiles** c
 
 ---
 
-## 11. Reference Implementations (`chip.cpp` & `simple_sine.c`)
+## 11. Reference Implementations (`chip.cpp`, `oxide.cpp` & `simple_sine.c`)
 
-Study both reference plugins included in `synth-plugin-sdk/`:
+Study all three reference plugins included in `synth-plugin-sdk/`:
 
 * **C++20 Production Example (`CHIP`)**: [`synth-plugin-sdk/engines/chip.cpp`](../synth-plugin-sdk/engines/chip.cpp)
   * Uses `sdk::CustomSynthVoice<ChiptuneSynthVoice, ChipParamId>` and exports via `PSYN_REGISTER_CPP_VOICE(polysynth::ChiptuneSynthVoice)`.
   * Implements 8 synthesis models (`2A03 Pulse`, `SID Saw/Tri`, `Noise / LFSR`, `FM Bell`, `Super Square`, `Zap / Laser`, `Arp Chord`, `Chip Drum`), dynamic voice count switching (`Mono` / `Legato` / `Poly` via `invalidatesOtherMetadata = true`), 5 Patch Editor sections, and 6 default macros.
+* **C++20 Sample-Slot & Nonlinear DSP Example (`OXIDE`)**: [`synth-plugin-sdk/engines/oxide.cpp`](../synth-plugin-sdk/engines/oxide.cpp)
+  * Packaged with `--has-sample-slots 1` (`synth-plugin-sdk/build/OXIDE.psyn`, installable to `/Synths/OXIDE.psyn` or `/System/Synths/OXIDE.psyn` with user `.wav` samples placed in `/System/Synths/Samples/OXIDE/`).
+  * Demonstrates `metadata.sampleSlots` (`Tape Sample`) with safe bounds checking and an internal dark-pad fallback when unloaded, 4-point Hermite fractional sample interpolation with dual-rate tape Wow & Flutter, nonlinear Tape Bias slew-rate limiting + asymmetric preamp saturation, a ZDF Sallen-Key LP/BP morphable filter with diode feedback clipping and Rail Sag, and inverse-envelope Dust / Crush tail degradation across three 6-knob Tracker pages.
 * **Pure C ABI Example (`Simple Sine`)**: [`synth-plugin-sdk/examples/simple_sine.c`](../synth-plugin-sdk/examples/simple_sine.c)
   * Demonstrates raw `PsynPluginApi`, `PsynHostApi` callbacks, and `psyn_plugin_entry()` without C++ runtime dependencies.
