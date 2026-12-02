@@ -36,12 +36,6 @@ class Synth
     static constexpr int kPanningDefault = 0;
     static constexpr int kSendMaxValue = 100;
     static constexpr float kSendDefaultValue = 0.0f;
-    static constexpr std::array kSynthTypes = { polysynth::InstrumentTypeId::kSimpleAnalogSynth,
-                                                polysynth::InstrumentTypeId::kFatAnalogSynth,
-                                                polysynth::InstrumentTypeId::kVASynth,
-                                                polysynth::InstrumentTypeId::kFMSynth,
-                                                polysynth::InstrumentTypeId::kDrumSynth,
-                                                polysynth::InstrumentTypeId::kShapingSynth, polysynth::InstrumentTypeId::kChiptuneSynth };
     static constexpr auto kInitPatchName = "Init";
     static constexpr auto kRandomPatchName = "Random";
 
